@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ==========================
+   Theme (Tailwind v4)
+   ========================== */
+@theme {
+  --color-primary: oklch(0.20 0.02 250);      /* dark gray text */
+  --color-accent: oklch(0.72 0.11 178);       /* mint / accent */
+  --color-background: oklch(0.98 0.01 250);   /* light background */
+  --color-container: white;                   /* container bg */
+
+  /* Custom shadows */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================
+   Base Styles
+   ========================== */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans text-primary bg-background antialiased;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold leading-tight;
+  }
+
+  h1 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h2 {
+    @apply text-xl md:text-2xl;
+  }
+
+  h3 {
+    @apply text-lg md:text-xl;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+/* ==========================
+   Components
+   ========================== */
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-medium 
+           transition-all duration-300 ease-in-out 
+           hover:bg-accent/90 hover:shadow-card 
+           focus:outline-none focus:ring-2 focus:ring-accent focus:ring-accent/50;
+  }
+
+  .btn-secondary {
+    @apply bg-container border border-gray-200 text-primary px-6 py-3 
+           rounded-lg font-medium transition-all duration-300 ease-in-out 
+           hover:border-accent hover:shadow-subtle 
+           focus:outline-none focus:ring-2 focus:ring-accent focus:ring-accent/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-lg 
+           bg-container text-primary placeholder-gray-400 
+           focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent 
+           transition-all duration-300 ease-in-out;
+  }
+
+  .card {
+    @apply bg-container rounded-lg shadow-subtle p-6 
+           transition-all duration-300 ease-in-out hover:shadow-card;
+  }
+
+  .nav-link {
+    @apply text-primary font-medium 
+           transition-colors duration-300 ease-in-out hover:text-accent;
+  }
+}
+
+/* ==========================
+   Utilities
+   ========================== */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
